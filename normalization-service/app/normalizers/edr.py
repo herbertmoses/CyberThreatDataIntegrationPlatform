@@ -11,7 +11,7 @@ def normalize_edr(log):
 
     asset = payload.get("host")
 
-    event_type = payload.get("threat")
+    event_type = payload.get("threat") or payload.get("event")
 
     severity = payload.get("severity")
 
