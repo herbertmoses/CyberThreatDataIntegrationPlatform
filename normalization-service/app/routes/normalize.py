@@ -48,9 +48,11 @@ def normalize_logs():
         )
 
         if existing:
-            continue
+            print("Duplicate normalized event found")
 
-        normalized_collection.insert_one(normalized)
+        else:
+            normalized_collection.insert_one(normalized)
+            normalized_count += 1
 
         raw_collection.update_one(
             {"_id": log["_id"]},
@@ -61,7 +63,28 @@ def normalize_logs():
             }
         )
 
-        normalized_count += 1
+        # existing = normalized_collection.find_one(
+        #     {
+        #         "event_hash":
+        #             normalized["event_hash"]
+        #     }
+        # )
+        #
+        # if existing:
+        #     continue
+        #
+        # normalized_collection.insert_one(normalized)
+        #
+        # raw_collection.update_one(
+        #     {"_id": log["_id"]},
+        #     {
+        #         "$set": {
+        #             "normalized": True
+        #         }
+        #     }
+        # )
+        #
+        # normalized_count += 1
 
     return {
         "status": "success",

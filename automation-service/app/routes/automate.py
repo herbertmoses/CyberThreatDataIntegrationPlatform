@@ -62,16 +62,16 @@ def run_automation():
                 alert_document
             )
 
-            enriched_collection.update_one(
-                {"_id": log["_id"]},
-                {
-                    "$set": {
-                        "automated": True
-                    }
-                }
-            )
-
             generated_alerts += 1
+
+        enriched_collection.update_one(
+            {"_id": log["_id"]},
+            {
+                "$set": {
+                    "automated": True
+                }
+            }
+        )
 
     return {
         "status": "success",

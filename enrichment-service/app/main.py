@@ -19,5 +19,5 @@ def health():
 
     return {
         "status":
-            "normalization-service running"
+            "enrichment-service running"
     }
